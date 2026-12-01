@@ -65,7 +65,7 @@
         "eslint-plugin-zod-core": "2.1.4",
         "eslint-plugin-zod-mini": "2.2.0",
         "globals": "17.14.0",
-        "jsonc-eslint-parser": "3.3.1",
+        "jsonc-eslint-parser": "3.3.2",
         "tslib": "2.9.1",
         "vue-eslint-parser": "10.4.2"
     },
