@@ -67,7 +67,8 @@ export const nodeConfig = {
         'node/hashbang': disable<'Executable entry point layout depends on the consuming package'>(),
         'node/prefer-node-protocol': disable<'Covered by unicorn/prefer-node-protocol'>(),
         'node/prefer-process-get-builtin-module': disable<'Static ESM imports are allowed for built-in modules'>(),
-        'node/no-top-level-await': disable<'Top-level await is allowed for module initialization'>()
+        'node/no-top-level-await': disable<'Top-level await is allowed for module initialization'>(),
+        'node/require-child-process-timeout': 'error'
     }
 };
 

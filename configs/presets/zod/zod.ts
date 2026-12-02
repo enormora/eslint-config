@@ -58,6 +58,7 @@ export const zodConfig = {
         'zod-mini/no-coerce-boolean': 'error',
         'zod-mini/no-conflicting-checks': 'error',
         'zod-mini/no-duplicate-schema-methods': 'error',
+        'zod-mini/no-duplicate-union-members': 'error',
         'zod-mini/no-dynamic-schema-value': disable<'Schemas may be parameterized by runtime values'>(),
         'zod-mini/no-empty-custom-schema': 'error',
         'zod-mini/no-function-scoped-schema': disable<'Schema factories may construct schemas inside functions'>(),
@@ -85,6 +86,7 @@ export const zodConfig = {
             'Named core imports are enforced by restricted-syntax-zod/no-core-namespace-import'
         >(),
         'zod-core/consistent-schema-output-type-style': [ 'error', { style: 'output' } ],
+        'zod-core/no-duplicate-union-members': 'error',
         'zod-core/prefer-validate': 'error',
 
         'enormora-zod/require-readonly-schema': 'error',
