@@ -604,6 +604,9 @@ export const bestPracticesRuleSet = {
         'sonarjs/jsx-no-leaked-render': disable<'Handled by react/jsx-no-leaked-render in the JSX presets'>(),
         'sonarjs/label-position': disable<'Covered by no-labels'>(),
         'sonarjs/link-with-target-blank': disable<'Handled by react/jsx-no-target-blank in the JSX presets'>(),
+        'sonarjs/links-identical-texts-different-targets': disable<
+            'Link accessibility depends on the consuming UI framework'
+        >(),
         'sonarjs/max-lines': disable<'Covered by max-lines'>(),
         'sonarjs/max-lines-per-function': disable<
             'Nested function bodies count against the enclosing function line limit'
