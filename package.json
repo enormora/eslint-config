@@ -72,8 +72,8 @@
     "devDependencies": {
         "@enormora/tsconfig-node": "0.0.3",
         "@eslint/js": "10.0.1",
-        "@packtory/cli": "0.0.130",
-        "@packtory/github-release-gate": "0.0.91",
+        "@packtory/cli": "0.0.131",
+        "@packtory/github-release-gate": "0.0.92",
         "@types/mocha": "10.0.10",
         "@typescript-eslint/rule-tester": "8.74.0",
         "eslint": "10.16.0",
