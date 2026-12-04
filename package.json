@@ -67,7 +67,7 @@
         "globals": "17.14.0",
         "jsonc-eslint-parser": "3.3.2",
         "tslib": "2.9.1",
-        "vue-eslint-parser": "10.5.0"
+        "vue-eslint-parser": "10.5.1"
     },
     "devDependencies": {
         "@enormora/tsconfig-node": "0.0.3",
