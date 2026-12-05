@@ -1,10 +1,15 @@
 import { AST_NODE_TYPES, ESLintUtils, type TSESLint, type TSESTree } from '@typescript-eslint/utils';
 
-const buildRule = ESLintUtils.RuleCreator(function ruleUrl(name: string): string {
+const { RuleCreator: ruleCreator } = ESLintUtils;
+const buildRule = ruleCreator(function ruleUrl(name: string): string {
     return `https://github.com/enormora/eslint-config/blob/main/configs/plugins/restricted-syntax/${name}.ts`;
 });
 
 type Factory = TSESTree.ArrowFunctionExpression | TSESTree.FunctionDeclaration | TSESTree.FunctionExpression;
+
+function isSynchronousParameterless(factory: Factory): boolean {
+    return factory.params.length === 0 && factory.typeParameters === undefined && !factory.async && !factory.generator;
+}
 
 function findReturnedExpression(factory: Factory): TSESTree.Expression | null {
     if (factory.body.type !== AST_NODE_TYPES.BlockStatement) {
@@ -19,7 +24,8 @@ function findReturnedExpression(factory: Factory): TSESTree.Expression | null {
 
 function isFunctionOrMethodObject(expression: TSESTree.Expression): boolean {
     if (expression.type !== AST_NODE_TYPES.ObjectExpression) {
-        return expression.type === AST_NODE_TYPES.FunctionExpression || expression.type === AST_NODE_TYPES.ArrowFunctionExpression;
+        return expression.type === AST_NODE_TYPES.FunctionExpression ||
+            expression.type === AST_NODE_TYPES.ArrowFunctionExpression;
     }
 
     return expression.properties.length > 0 && expression.properties.every(function isPlainMethod(property) {
@@ -58,12 +64,16 @@ export const noSuperfluousFactoryRule = buildRule({
             Super: recordLexicalBinding,
             'MetaProperty[meta.name="new"]': recordLexicalBinding,
             'CallExpression[callee.name="eval"]'(node: TSESTree.CallExpression) {
-                for (let scope: TSESLint.Scope.Scope | null = sourceCode.getScope(node); scope !== null; scope = scope.upper) {
+                for (
+                    let scope: TSESLint.Scope.Scope | null = sourceCode.getScope(node);
+                    scope !== null;
+                    scope = scope.upper
+                ) {
                     scopesWithCaptures.add(scope);
                 }
             },
             ':matches(FunctionDeclaration, FunctionExpression, ArrowFunctionExpression):exit'(factory: Factory) {
-                if (factory.params.length > 0 || factory.typeParameters !== undefined || factory.async || factory.generator) {
+                if (!isSynchronousParameterless(factory)) {
                     return;
                 }
 
