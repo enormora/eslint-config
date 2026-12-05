@@ -97,9 +97,10 @@ suite('restricted syntax rules', function () {
                     'const createReader = () => ({ read() { return 1; }, async load() { return 2; } });',
                     'function createReader() { return function () { return [this.value, arguments[0], new.target]; }; }',
                     'const namespace = { createReader() { return function read() { return 1; }; } };'
-                ].map(function expectReport(code) {
-                    return { code, errors: [ { messageId: 'superfluousFactory' } ], output: null };
-                })
+                ]
+                    .map(function expectReport(code) {
+                        return { code, errors: [ { messageId: 'superfluousFactory' } ], output: null };
+                    })
             });
         });
 
@@ -110,7 +111,8 @@ suite('restricted syntax rules', function () {
                 ],
                 invalid: [
                     {
-                        code: 'export function createReader() { return function read(value: string) { return value; }; }',
+                        code:
+                            'export function createReader() { return function read(value: string) { return value; }; }',
                         errors: [ { messageId: 'superfluousFactory' } ],
                         output: null
                     }
