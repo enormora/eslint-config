@@ -3,6 +3,7 @@ import { suite, test } from 'mocha';
 import { RuleTester } from 'eslint';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
 import {
+    baseRestrictedSyntaxPlugin,
     createNoClassDeclarationRestriction,
     noClassDeclarationRestriction,
     noEmptyFunctionBodyRestriction,
@@ -56,6 +57,68 @@ function runRuleCases(ruleTester: RuleTester, restriction: SyntaxRestriction, ca
 }
 
 suite('restricted syntax rules', function () {
+    suite('no-superfluous-factory', function () {
+        const rule = baseRestrictedSyntaxPlugin.rules['no-superfluous-factory'];
+        if (rule === undefined) {
+            throw new Error('Expected the restricted syntax plugin to expose no-superfluous-factory');
+        }
+
+        test('reports direct wrappers and preserves factories with per-call inputs or setup', function () {
+            javascriptRuleTester.run('no-superfluous-factory', rule, {
+                valid: [
+                    'export function createClient(transport) { return function request() { return transport.send(); }; }',
+                    'function createCounter() { let count = 0; return () => count++; }',
+                    'function createCache() { const cache = new Map(); return { set(key, value) { cache.set(key, value); } }; }',
+                    'function createReader() { const value = Date.now(); return () => value; }',
+                    'function createReader() { initialize(); return () => read(); }',
+                    'function createReader() { return () => (() => this.value)(); }',
+                    'function createReader() { return () => arguments[0]; }',
+                    'function createReader() { return () => new.target; }',
+                    'const factory = { createReader() { return () => super.read(); } };',
+                    'function createReader() { return () => eval("arguments[0]"); }',
+                    'const createReader = function createReader() { return () => createReader; };',
+                    'function createReader() { return () => createReader; }',
+                    'function createArray() { return Array.from({ length: 4000 }); }',
+                    'function createArray() { return []; }',
+                    'function createState() { return { values: [] }; }',
+                    'function createRecord() { return { value: 0, read() { return this.value; } }; }',
+                    'function createRecord() { return { [readKey()]() { return 1; } }; }',
+                    'function createRecord() { return { get value() { return 1; } }; }',
+                    'function createRecord() { return { ...shared }; }',
+                    'function createRecord() { return {}; }',
+                    'function createReader() { return decorate(function read() { return 1; }); }',
+                    'async function createReader() { return () => 1; }',
+                    'function* createReader() { return () => 1; }'
+                ],
+                invalid: [
+                    'export function createFormatter() { return function format(value) { return String(value); }; }',
+                    'export function createReader() { return { read() { return this.value; } }; }',
+                    'const createReader = function () { return () => read(); };',
+                    'const createReader = () => ({ read() { return 1; }, async load() { return 2; } });',
+                    'function createReader() { return function () { return [this.value, arguments[0], new.target]; }; }',
+                    'const namespace = { createReader() { return function read() { return 1; }; } };'
+                ].map(function expectReport(code) {
+                    return { code, errors: [ { messageId: 'superfluousFactory' } ], output: null };
+                })
+            });
+        });
+
+        test('reports TypeScript wrappers and preserves generic factories', function () {
+            typescriptRuleTester.run('no-superfluous-factory', rule, {
+                valid: [
+                    'export function createReader<Value>() { return function read(value: Value) { return value; }; }'
+                ],
+                invalid: [
+                    {
+                        code: 'export function createReader() { return function read(value: string) { return value; }; }',
+                        errors: [ { messageId: 'superfluousFactory' } ],
+                        output: null
+                    }
+                ]
+            });
+        });
+    });
+
     test('noClassDeclarationRestriction permits Error subclasses but forbids other classes', function () {
         runRuleCases(javascriptRuleTester, noClassDeclarationRestriction, {
             valid: [
