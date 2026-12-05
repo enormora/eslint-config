@@ -2,7 +2,7 @@ import { AST_NODE_TYPES, ESLintUtils, type TSESLint, type TSESTree } from '@type
 
 const { RuleCreator: ruleCreator } = ESLintUtils;
 const buildRule = ruleCreator(function ruleUrl(name: string): string {
-    return `https://github.com/enormora/eslint-config/blob/main/configs/plugins/restricted-syntax/${name}.ts`;
+    return `https://github.com/enormora/eslint-config/blob/main/configs/plugins/enormora/${name}.ts`;
 });
 
 type Factory = TSESTree.ArrowFunctionExpression | TSESTree.FunctionDeclaration | TSESTree.FunctionExpression;

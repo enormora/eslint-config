@@ -2,8 +2,8 @@ import typescriptParser from '@typescript-eslint/parser';
 import { suite, test } from 'mocha';
 import { RuleTester } from 'eslint';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
+import { enormoraPlugin } from '../configs/plugins/enormora/enormora-plugin.ts';
 import {
-    baseRestrictedSyntaxPlugin,
     createNoClassDeclarationRestriction,
     noClassDeclarationRestriction,
     noEmptyFunctionBodyRestriction,
@@ -58,10 +58,7 @@ function runRuleCases(ruleTester: RuleTester, restriction: SyntaxRestriction, ca
 
 suite('restricted syntax rules', function () {
     suite('no-superfluous-factory', function () {
-        const rule = baseRestrictedSyntaxPlugin.rules['no-superfluous-factory'];
-        if (rule === undefined) {
-            throw new Error('Expected the restricted syntax plugin to expose no-superfluous-factory');
-        }
+        const rule = enormoraPlugin.rules['no-superfluous-factory'];
 
         test('reports direct wrappers and preserves factories with per-call inputs or setup', function () {
             javascriptRuleTester.run('no-superfluous-factory', rule, {
