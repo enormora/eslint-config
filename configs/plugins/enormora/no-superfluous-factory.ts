@@ -63,7 +63,7 @@ export const noSuperfluousFactoryRule = buildRule({
             ThisExpression: recordLexicalBinding,
             Super: recordLexicalBinding,
             'MetaProperty[meta.name="new"]': recordLexicalBinding,
-            'CallExpression[callee.name="eval"]'(node: TSESTree.CallExpression) {
+            'CallExpression[callee.name="eval"][optional=false]'(node: TSESTree.CallExpression) {
                 for (
                     let scope: TSESLint.Scope.Scope | null = sourceCode.getScope(node);
                     scope !== null;
