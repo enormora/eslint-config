@@ -7,7 +7,7 @@ const buildRule = ruleCreator(function ruleUrl(name: string): string {
 
 type Factory = TSESTree.ArrowFunctionExpression | TSESTree.FunctionDeclaration | TSESTree.FunctionExpression;
 
-function isSynchronousParameterless(factory: Factory): boolean {
+function isSynchronousWithNoParameters(factory: Factory): boolean {
     return factory.params.length === 0 && factory.typeParameters === undefined && !factory.async && !factory.generator;
 }
 
@@ -73,7 +73,7 @@ export const noSuperfluousFactoryRule = buildRule({
                 }
             },
             ':matches(FunctionDeclaration, FunctionExpression, ArrowFunctionExpression):exit'(factory: Factory) {
-                if (!isSynchronousParameterless(factory)) {
+                if (!isSynchronousWithNoParameters(factory)) {
                     return;
                 }
 
