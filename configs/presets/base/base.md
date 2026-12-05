@@ -7,7 +7,7 @@ Base ESLint config preset, agnostic to any environment, framework, or library. T
 `unicorn/consistent-function-scoping` requires nested functions that do not depend on their enclosing scope
 to move to an outer scope.
 
-`restricted-syntax/no-superfluous-factory` reports parameterless factories that directly return a function or a
+`enormora/no-superfluous-factory` reports parameterless factories that directly return a function or a
 nonempty object literal containing only methods. Factories with type parameters, setup, or captured factory-local
 bindings are allowed. When callers need a fresh value, inline its creation at the call site.
 

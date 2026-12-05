@@ -59,6 +59,7 @@ export const bestPracticesRuleSet = {
         >(),
         'math/prefer-number-min-value': 'error',
 
+        'enormora/no-superfluous-factory': 'error',
         'enormora/prefer-ternary-for-value-selection': 'error',
         'unicorn/string-content': disable<'String replacements depend on the consuming project'>(),
         'unicorn/consistent-template-literal-escape': 'error',
