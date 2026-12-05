@@ -1,5 +1,6 @@
 import type { Rule } from 'eslint';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
+import { noSuperfluousFactoryRule } from '../plugins/restricted-syntax/no-superfluous-factory.ts';
 import { noUnnecessaryArrowFunctionRule } from '../plugins/restricted-syntax/no-unnecessary-arrow-function.ts';
 
 type RestrictedSyntaxRestriction = {
@@ -80,6 +81,7 @@ export const baseRestrictedSyntaxPlugin = createRestrictedSyntaxPlugin(
         'no-in-operator'
     ],
     {
+        'no-superfluous-factory': noSuperfluousFactoryRule as unknown as Rule.RuleModule,
         'no-unnecessary-arrow-function': noUnnecessaryArrowFunctionRule as unknown as Rule.RuleModule
     }
 );
