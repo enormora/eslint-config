@@ -78,7 +78,7 @@
         "@typescript-eslint/rule-tester": "8.74.0",
         "eslint": "10.16.0",
         "mocha": "12.0.3",
-        "prettier": "3.10.1",
+        "prettier": "3.10.2",
         "rust-just": "1.59.0",
         "type-fest": "6.0.3",
         "typescript": "6.0.3"
