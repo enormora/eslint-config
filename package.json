@@ -20,7 +20,7 @@
         "@dprint/json": "0.27.0",
         "@dprint/markdown": "0.30.0",
         "@dprint/toml": "0.10.0",
-        "@dprint/typescript": "0.103.1",
+        "@dprint/typescript": "0.103.3",
         "@enormora/eslint-plugin-node-assert": "0.0.8",
         "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
         "@eslint/markdown": "9.0.0",
