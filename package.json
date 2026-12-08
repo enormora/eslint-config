@@ -19,7 +19,7 @@
         "@cspell/eslint-plugin": "10.7.0",
         "@dprint/json": "0.27.0",
         "@dprint/markdown": "0.30.1",
-        "@dprint/toml": "0.10.0",
+        "@dprint/toml": "0.11.1",
         "@dprint/typescript": "0.103.4",
         "@enormora/eslint-plugin-node-assert": "0.0.8",
         "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
