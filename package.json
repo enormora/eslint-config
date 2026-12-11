@@ -18,7 +18,7 @@
         "@ben_12/eslint-plugin-dprint": "1.35.0",
         "@cspell/eslint-plugin": "10.7.0",
         "@dprint/json": "0.28.3",
-        "@dprint/markdown": "0.30.3",
+        "@dprint/markdown": "0.31.0",
         "@dprint/toml": "0.11.3",
         "@dprint/typescript": "0.104.1",
         "@enormora/eslint-plugin-node-assert": "0.0.8",
