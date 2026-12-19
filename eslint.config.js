@@ -45,6 +45,14 @@ const codeSpellCheckerRules = {
     ]
 };
 
+const publicPresetEntryPoints = [
+    'configs/presets/ava/ava.ts',
+    'configs/presets/base-with-prettier/base-with-prettier.ts',
+    'configs/presets/base/base.ts',
+    'configs/presets/mocha/mocha.ts',
+    'configs/presets/vitest/vitest.ts'
+];
+
 export default [
     {
         ignores: [ 'test/fixtures/**', 'target/**' ]
@@ -52,6 +60,12 @@ export default [
     ...baseConfig,
     { ...nodeConfig, files: [ '**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}' ] },
     { ...typescriptConfig, files: [ '**/*.ts' ] },
+    {
+        files: publicPresetEntryPoints,
+        rules: {
+            'no-barrel-files/no-barrel-files': [ 'error', { allow: publicPresetEntryPoints } ]
+        }
+    },
     {
         files: [
             'configs/presets/ava-node-assert/ava-node-assert.ts',
