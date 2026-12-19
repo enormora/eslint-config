@@ -6,23 +6,8 @@ const projectFolder = process.cwd();
 const sourcesFolder = path.join(projectFolder, 'target/build/configs');
 const presetMarkdownFolder = path.join(projectFolder, 'configs');
 const sharedSourceFiles = [
-    'builtin-rules.js',
-    'constants.js',
-    'rule-severity.js',
-    'plugins/enormora/enormora-plugin.js',
-    'plugins/enormora/no-use-before-define.js',
-    'plugins/enormora/prefer-ternary-for-value-selection.js',
-    'plugins/enormora/recursive-function-calls.js',
-    'plugins/restricted-syntax/no-unnecessary-arrow-function.js',
-    'presets/base/base-shared.js',
-    'presets/base/cspell-config.js',
-    'presets/base/markdown-lint-rules.js',
-    'presets/base/package-json.js',
-    'presets/base/plain-text-language.js',
     'presets/base/shell.js',
-    'rule-sets/best-practices.js',
-    'rule-sets/restricted-syntax.js',
-    'rule-sets/stylistic.js'
+    'rule-severity.js'
 ];
 const noDuplicatedFilesAllowList = [
     path.join(projectFolder, 'LICENSE'),
@@ -119,6 +104,7 @@ export async function buildConfiguration() {
                         javaScript: 'presets/base-with-prettier/base-with-prettier.js'
                     }
                 },
+                bundleDependencies: [ '@enormora/eslint-config-base' ],
                 additionalFiles: [
                     {
                         inputFilePath: path.join(
