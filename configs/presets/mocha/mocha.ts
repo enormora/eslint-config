@@ -3,9 +3,7 @@ import mochaPlugin from 'eslint-plugin-mocha';
 import { testRuleSet } from '../test-base/test-base.ts';
 import { disable } from '../../rule-severity.ts';
 
-/* eslint-disable no-barrel-files/no-barrel-files -- expose testSupportConfig as public API so consumers can apply the shared relaxations to non-test test files without depending on @enormora/eslint-config-test-base directly */
 export { testSupportConfig } from '../test-base/test-base.ts';
-/* eslint-enable no-barrel-files/no-barrel-files -- end of public re-exports */
 
 export const mochaConfig = {
     plugins: {

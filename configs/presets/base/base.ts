@@ -21,7 +21,6 @@ export const baseConfig = [
     shellConfig
 ] as unknown as Linter.Config[];
 
-/* eslint-disable no-barrel-files/no-barrel-files -- expose dprint configs and cspell helper as public API so consumers can spread or call them when customizing */
 export {
     jsonDprintConfig,
     markdownDprintConfig,
@@ -30,4 +29,3 @@ export {
     yamlDprintConfig
 } from './dprint-config.ts';
 export { withCspellWords } from './cspell-config.ts';
-/* eslint-enable no-barrel-files/no-barrel-files -- end of public re-exports */

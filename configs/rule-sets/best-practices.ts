@@ -59,6 +59,7 @@ export const bestPracticesRuleSet = {
         >(),
         'math/prefer-number-min-value': 'error',
 
+        'enormora/no-use-before-define': 'error',
         'enormora/prefer-ternary-for-value-selection': 'error',
         'unicorn/string-content': disable<'String replacements depend on the consuming project'>(),
         'unicorn/consistent-template-literal-escape': 'error',
@@ -769,7 +770,7 @@ export const bestPracticesRuleSet = {
         'sonarjs/no-useless-intersection': 'error',
         'sonarjs/no-useless-react-setstate': disable<'Enabled only in the react preset'>(),
         'sonarjs/no-variable-usage-before-declaration': disable<
-            'Covered by no-use-before-define and its TypeScript extension'
+            'Covered by enormora/no-use-before-define'
         >(),
         'sonarjs/no-vue-class-component': disable<'Vue component API choice belongs to Vue projects'>(),
         'sonarjs/no-vue-mixins': disable<'Mixin policy belongs to Vue projects'>(),

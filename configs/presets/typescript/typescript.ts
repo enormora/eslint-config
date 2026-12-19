@@ -329,7 +329,9 @@ export const typescriptConfig = {
         '@typescript-eslint/no-unsafe-call': [ 'error' ],
         '@typescript-eslint/no-unsafe-member-access': [ 'error' ],
         '@typescript-eslint/no-unsafe-return': [ 'error' ],
-        ...configureWrappedCoreRule('no-use-before-define', undefined),
+        '@typescript-eslint/no-use-before-define': disable<
+            'Covered by enormora/no-use-before-define in the base preset'
+        >(),
         '@typescript-eslint/prefer-as-const': [ 'error' ],
         '@typescript-eslint/prefer-readonly-parameter-types': [
             disable<'Readonly parameters are handled by functional/prefer-immutable-types'>()

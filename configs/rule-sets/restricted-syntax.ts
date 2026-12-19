@@ -1,5 +1,5 @@
 import type { Rule } from 'eslint';
-import { builtinRules } from 'eslint/use-at-your-own-risk';
+import { eslintBuiltinRules } from '../builtin-rules.ts';
 import { noUnnecessaryArrowFunctionRule } from '../plugins/restricted-syntax/no-unnecessary-arrow-function.ts';
 
 type RestrictedSyntaxRestriction = {
@@ -16,7 +16,7 @@ type NoClassDeclarationOptions = {
     readonly message: string;
 };
 
-const noRestrictedSyntaxRule = builtinRules.get('no-restricted-syntax');
+const noRestrictedSyntaxRule = eslintBuiltinRules.get('no-restricted-syntax');
 
 export function createRestrictedSyntaxPlugin(
     ruleNames: readonly string[],

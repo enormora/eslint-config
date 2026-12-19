@@ -72,6 +72,4 @@ export const baseWithPrettierConfig = [
     shellConfig
 ] as unknown as Linter.Config[];
 
-/* eslint-disable no-barrel-files/no-barrel-files -- expose cspell helper as public API so consumers can spread or call it when customizing */
 export { withCspellWords } from '../base/cspell-config.ts';
-/* eslint-enable no-barrel-files/no-barrel-files -- end of public re-exports */

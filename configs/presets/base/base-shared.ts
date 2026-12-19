@@ -191,7 +191,7 @@ export const baseSharedConfig = {
                 caughtErrorsIgnorePattern: '^_$'
             }
         ],
-        'no-use-before-define': 'error',
+        'no-use-before-define': disable<'The local extension allows mutual recursion'>(),
         'no-useless-call': 'error',
         'no-useless-computed-key': 'error',
         'no-useless-concat': 'error',

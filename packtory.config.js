@@ -6,10 +6,13 @@ const projectFolder = process.cwd();
 const sourcesFolder = path.join(projectFolder, 'target/build/configs');
 const presetMarkdownFolder = path.join(projectFolder, 'configs');
 const sharedSourceFiles = [
+    'builtin-rules.js',
     'constants.js',
     'rule-severity.js',
     'plugins/enormora/enormora-plugin.js',
+    'plugins/enormora/no-use-before-define.js',
     'plugins/enormora/prefer-ternary-for-value-selection.js',
+    'plugins/enormora/recursive-function-calls.js',
     'plugins/restricted-syntax/no-unnecessary-arrow-function.js',
     'presets/base/base-shared.js',
     'presets/base/cspell-config.js',
