@@ -90,13 +90,9 @@ export default [
         }
     },
     {
-        // `eslint/use-at-your-own-risk` is the only published path to `builtinRules`, and the
-        // entire module is marked `@deprecated` — by intent, not as a deprecation with a
-        // replacement. The `no-restricted-syntax` and `no-restricted-imports` rules are
-        // composed from it.
+        // ESLint exposes built-in rule modules through `eslint/use-at-your-own-risk`.
         files: [
-            'configs/rule-sets/restricted-syntax.ts',
-            'configs/rule-sets/restricted-imports.ts',
+            'configs/builtin-rules.ts',
             'test/restricted-syntax.test.ts'
         ],
         rules: {

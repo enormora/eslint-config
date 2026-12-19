@@ -23,6 +23,9 @@ that can exit before those declarations are needed.
 
 Regular expressions require Unicode mode (`u` or `v`) through the core `require-unicode-regexp` rule.
 
+`enormora/no-use-before-define` extends ESLint's core rule for JavaScript and TypeScript.
+It allows direct calls between hoisted function declarations in a cycle within the same lexical scope.
+
 Nested function and constructor calls are limited to three levels by `unicorn/max-nested-calls`.
 
 Namespace imports and wildcard re-exports are prohibited by `sonarjs/no-wildcard-import`.

@@ -1,7 +1,8 @@
-import { AST_NODE_TYPES, type TSESLint, type TSESTree } from '@typescript-eslint/utils';
+import type { Rule, Scope, SourceCode } from 'eslint';
 
-type Binding = TSESLint.Scope.Variable;
-type ReportNode = TSESTree.Node | TSESTree.Token;
+type Binding = Scope.Variable;
+type ReportNode = Readonly<Extract<Rule.ReportDescriptor, { readonly node: unknown; }>['node']>;
+type Identifier = Extract<Scope.Reference['identifier'], { readonly type: 'Identifier'; }>;
 
 type Call = {
     readonly caller: Binding;
@@ -16,7 +17,7 @@ export type RecursiveFunctionCalls = {
 
 function isStableFunctionBinding(binding: Readonly<Binding>): boolean {
     const declarations = binding.defs.filter(function isFunctionDeclaration(definition) {
-        return definition.node.type === AST_NODE_TYPES.FunctionDeclaration;
+        return definition.node.type === 'FunctionDeclaration';
     });
     return declarations.length === 1 && binding.references.every(function preservesBinding(reference) {
         return !reference.isWrite();
@@ -28,36 +29,45 @@ function areStableSiblingFunctions(caller: Readonly<Binding>, callee: Readonly<B
 }
 
 function findCallingDeclaration(
-    scope: Readonly<TSESLint.Scope.Scope>,
-    identifier: Readonly<TSESLint.Scope.Reference['identifier']>
+    sourceCode: Readonly<SourceCode>,
+    scope: Readonly<Scope.Scope>,
+    identifier: Readonly<Identifier>
 ): Binding | undefined {
-    const { block, upper } = scope.variableScope;
+    const { block } = scope.variableScope;
     if (
-        block.type === AST_NODE_TYPES.FunctionDeclaration &&
-        block.id !== null &&
-        identifier.range[0] >= block.body.range[0]
+        block.type === 'FunctionDeclaration' &&
+        sourceCode.getRange(identifier)[0] >= sourceCode.getRange(block.body)[0]
     ) {
-        return upper?.set.get(block.id.name);
+        return sourceCode.getDeclaredVariables(block).find(function ownsDeclaration(binding) {
+            return binding.defs.some(function isOwnDefinition(definition) {
+                return definition.type === 'FunctionName' && Object.is(definition.node, block);
+            });
+        });
     }
 
     return undefined;
 }
 
+function hasParent(identifier: Readonly<Identifier>): identifier is Identifier & Rule.NodeParentExtension {
+    return Object.hasOwn(identifier, 'parent');
+}
+
+function isDirectCall(identifier: Readonly<Identifier>): boolean {
+    return hasParent(identifier) &&
+        identifier.parent.type === 'CallExpression' &&
+        Object.is(identifier.parent.callee, identifier);
+}
+
 function resolveDeclarationCall(
-    scope: Readonly<TSESLint.Scope.Scope>,
-    reference: Readonly<TSESLint.Scope.Reference>
+    sourceCode: Readonly<SourceCode>,
+    reference: Readonly<Scope.Reference>
 ): Call | undefined {
     const { identifier, resolved: callee } = reference;
-    const invocation = identifier.parent;
-    if (
-        callee === null ||
-        invocation.type !== AST_NODE_TYPES.CallExpression ||
-        !Object.is(invocation.callee, identifier)
-    ) {
+    if (callee === null || identifier.type !== 'Identifier' || !isDirectCall(identifier)) {
         return undefined;
     }
 
-    const caller = findCallingDeclaration(scope, identifier);
+    const caller = findCallingDeclaration(sourceCode, reference.from, identifier);
     return caller !== undefined && areStableSiblingFunctions(caller, callee) ? { caller, callee } : undefined;
 }
 
@@ -81,20 +91,20 @@ function canReach(targets: CallTargets, source: Readonly<Binding>, destination: 
     return false;
 }
 
-export function findRecursiveFunctionCalls(scopes: readonly TSESLint.Scope.Scope[]): RecursiveFunctionCalls {
-    const calls = new WeakMap<ReportNode, Call>();
+export function findRecursiveFunctionCalls(sourceCode: Readonly<SourceCode>): RecursiveFunctionCalls {
+    const calls = new WeakMap<ReportNode | Scope.Reference['identifier'], Call>();
     const targets = new Map<Binding, Set<Binding>>();
 
-    function recordCall(identifier: ReportNode, call: Call): void {
+    function recordCall(identifier: Readonly<Scope.Reference['identifier']>, call: Call): void {
         calls.set(identifier, call);
         const destinations = targets.get(call.caller) ?? new Set<Binding>();
         destinations.add(call.callee);
         targets.set(call.caller, destinations);
     }
 
-    for (const scope of scopes) {
+    for (const scope of sourceCode.scopeManager.scopes) {
         for (const reference of scope.references) {
-            const call = resolveDeclarationCall(scope, reference);
+            const call = resolveDeclarationCall(sourceCode, reference);
             if (call !== undefined) {
                 recordCall(reference.identifier, call);
             }
