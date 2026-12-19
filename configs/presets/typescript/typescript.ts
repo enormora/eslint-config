@@ -329,7 +329,9 @@ export const typescriptConfig = {
         '@typescript-eslint/no-unsafe-call': [ 'error' ],
         '@typescript-eslint/no-unsafe-member-access': [ 'error' ],
         '@typescript-eslint/no-unsafe-return': [ 'error' ],
-        ...configureWrappedCoreRule('no-use-before-define', undefined),
+        'no-use-before-define': disable<'The TypeScript rule handles TypeScript declarations'>(),
+        '@typescript-eslint/no-use-before-define': disable<'The local extension allows mutual recursion'>(),
+        'enormora-typescript/no-use-before-define': baseSharedConfig.rules['no-use-before-define'],
         '@typescript-eslint/prefer-as-const': [ 'error' ],
         '@typescript-eslint/prefer-readonly-parameter-types': [
             disable<'Readonly parameters are handled by functional/prefer-immutable-types'>()
