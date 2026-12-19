@@ -5,8 +5,8 @@
 Drop-in alternative to [`@enormora/eslint-config-base`](../base/base.md) that formats with
 [prettier](https://prettier.io/) instead of dprint.
 
-This preset is itself a base preset. Pick this one **or** `@enormora/eslint-config-base`, never both. It contains the
-same set of lint rules as the regular base preset, including the semantic markdown linting stack
+This preset takes its shared lint rules from a dependency on the regular base package. Pick this one **or**
+`@enormora/eslint-config-base` in your ESLint configuration. Both provide the semantic Markdown linting stack
 (`@eslint/markdown`, `eslint-plugin-markdown-links`, `eslint-plugin-markdown-preferences`, the Markdown-aware
 `eslint-plugin-unicorn` rules) and the dedicated
 `package.json` linting stack (`eslint-plugin-package-json`, `eslint-plugin-json-schema-validator`). The only
