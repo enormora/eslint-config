@@ -88,6 +88,15 @@ suite('base best practices', function () {
         });
 
         suite('function scoping', function () {
+            test('reports superfluous exported factories without a local call', function () {
+                const actualReports = bestPracticesReports(
+                    'export function createFormatter() { return { format(value) { return String(value); } }; }',
+                    'enormora/no-superfluous-factory'
+                );
+                assert.strictEqual(actualReports.length, 1);
+                assert.strictEqual(actualReports[0]?.severity, 2);
+            });
+
             test('reports nested functions that do not use the enclosing scope', function () {
                 const actualReports = bestPracticesReports(
                     'export function createFormatter() { function format(value) { return String(value); } return format; }',
