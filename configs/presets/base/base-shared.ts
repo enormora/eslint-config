@@ -1,8 +1,9 @@
 import codeSpellChecker from '@cspell/eslint-plugin';
 import eslintCommentsPlugin from '@eslint-community/eslint-plugin-eslint-comments';
-import importPlugin, { createNodeResolver } from 'eslint-plugin-import-x';
+import { createNodeResolver } from 'eslint-plugin-import-x';
 import noSecretsPlugin from 'eslint-plugin-no-secrets';
 import { ecmaVersion, javascriptExtensions } from '../../constants.ts';
+import { packageImportPlugin } from '../../plugins/import/import-plugin.ts';
 import { bestPracticesRuleSet } from '../../rule-sets/best-practices.ts';
 import {
     baseRestrictedSyntaxPlugin,
@@ -59,7 +60,7 @@ export const baseSharedConfig = {
     plugins: {
         ...stylisticRuleSet.plugins,
         ...bestPracticesRuleSet.plugins,
-        import: importPlugin,
+        import: packageImportPlugin,
         'eslint-comments': eslintCommentsPlugin,
         'no-secrets': noSecretsPlugin,
         '@cspell': codeSpellChecker,
