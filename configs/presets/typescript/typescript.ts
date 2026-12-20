@@ -5,9 +5,9 @@ import noObjectComparisonPlugin from 'eslint-plugin-no-object-comparison';
 import perfectionistPlugin from 'eslint-plugin-perfectionist';
 import { enormoraTypescriptPlugin } from '../../plugins/enormora-typescript/enormora-typescript-plugin.ts';
 import { disable } from '../../rule-severity.ts';
-import { createRestrictedSyntaxPlugin } from '../../rule-sets/restricted-syntax.ts';
 import { baseSharedConfig } from '../base/base-shared.ts';
 import { typescriptLanguageOptions, typescriptSettings } from './typescript-environment.ts';
+import { createTypescriptRestrictedSyntaxPlugin } from './typescript-restricted-syntax.ts';
 
 export const noTsEnumDeclarationRestriction = {
     selector: 'TSEnumDeclaration',
@@ -44,26 +44,21 @@ export const noInlineSignatureTypeLiteralRestriction = {
         'Inline object type literals are not allowed in function parameters or return types — extract a named type.'
 };
 
-const noPublicClassPropertySelector = [
-    'PropertyDefinition[accessibility="public"]',
-    'AccessorProperty[accessibility="public"]',
-    'MethodDefinition[kind="get"][accessibility="public"]',
-    'MethodDefinition[kind="set"][accessibility="public"]'
-]
-    .join(', ');
-
 export const noPublicClassPropertyRestriction = {
-    selector: noPublicClassPropertySelector,
-    message: 'Class properties and accessors must be private or protected — only methods may be public.'
+    selector: [
+        'PropertyDefinition[accessibility="public"]',
+        'AccessorProperty[accessibility="public"]',
+        'MethodDefinition[kind="get"][accessibility="public"]',
+        'MethodDefinition[kind="set"][accessibility="public"]'
+    ]
+        .join(', '),
+    message:
+        'Public instance properties on Error subclasses must be readonly fields or getters without a public setter. ' +
+        'Use private or protected properties elsewhere.'
 };
 
-const restrictedSyntaxTypescriptPlugin = createRestrictedSyntaxPlugin(
-    [
-        'no-ts-enum-declaration',
-        'no-inline-signature-type-literal',
-        'no-public-class-property'
-    ],
-    {}
+const restrictedSyntaxTypescriptPlugin = createTypescriptRestrictedSyntaxPlugin(
+    noPublicClassPropertyRestriction.selector
 );
 
 function asArray(value: unknown): unknown[] {
