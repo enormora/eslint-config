@@ -34,6 +34,10 @@ Nested function and constructor calls are limited to three levels by `unicorn/ma
 
 Namespace imports and wildcard re-exports are prohibited by `sonarjs/no-wildcard-import`.
 
+`import/extensions` preserves an extension on an external package subpath when removing it would change
+the target or make the import fail under Node's ESM resolution. Relative imports and local aliases
+follow the preset's extension policy.
+
 Named exports called `then` are prohibited by `no-restricted-exports` because dynamic `import()` treats a callable
 `then` export as a promise-like method and invokes it.
 
