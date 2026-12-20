@@ -7,7 +7,7 @@ type RestrictedSyntaxRestriction = {
     readonly message: string;
 };
 
-type RestrictedSyntaxPlugin = {
+export type RestrictedSyntaxPlugin = {
     readonly rules: Readonly<Record<string, Rule.RuleModule | undefined>>;
 };
 
