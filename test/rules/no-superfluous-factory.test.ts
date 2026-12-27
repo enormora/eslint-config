@@ -27,6 +27,19 @@ const typescriptRuleTester = new RuleTester({
 try {
     javascriptRuleTester.run('no-superfluous-factory (JavaScript)', rule, {
         valid: [
+            'export function createReader() { return () => 1; } createReader()();',
+            'function createReader() { return () => 1; } export { createReader }; createReader()();',
+            'const createReader = () => () => 1; export { createReader }; createReader()();',
+            'export default function () { return () => 1; }',
+            'function createRecord() { return { read() { return 1; } }; } createRecord().valueOf();',
+            'function createReader() { return () => 1; } createReader()?.();',
+            'register(function subscribe() { return () => unsubscribe(); });',
+            'const resource = { acquire() { return { query() { return []; } }; } }; register(resource);',
+            'function createTarget() { return function Target() {}; } const target = createTarget(); new Proxy(target, {});',
+            'function createListener() { return () => notify(); } emitter.on("change", createListener());',
+            'function createListener() { return () => notify(); } register(createListener); createListener()();',
+            'function createRecord() { return { read() { return this; } }; } createRecord().read();',
+            'function createTarget() { return function Target() { return Target; }; } createTarget()();',
             'export function createClient(transport) { return function request() { return transport.send(); }; }',
             'function createReader(value = 1) { return () => 1; }',
             'function createReader({ value }) { return () => 1; }',
@@ -67,22 +80,16 @@ try {
             'function createReader() {}'
         ],
         invalid: [
-            'export function createFormatter() { return function format(value) { return String(value); }; }',
-            'export default function () { return () => 1; }',
-            'export function createReader() { return { read() { return this.value; } }; }',
-            'const createReader = function () { return () => read(); };',
-            'const createReader = () => ({ read() { return 1; }, async load() { return 2; } });',
-            'const createReader = () => { return () => 1; };',
-            'function createReader() { return function () { return [this.value, arguments[0], new.target]; }; }',
-            'function createReader() { return { read() { return (() => this.value)(); } }; }',
-            'function createReader() { return { *read() { yield 1; } }; }',
-            'const namespace = { createReader() { return function read() { return 1; }; } };',
-            'const value = 2; function createReader() { return () => value; }',
-            'function createReader() { return function createReader() { return createReader; }; }',
-            'function createReader() { return () => eval?.("globalThis.value"); }',
-            'function createReader() { return () => (0, eval)("globalThis.value"); }',
-            'function createReader() { return async function read() { return 1; }; }',
-            'function createReader() { return function* read() { yield 1; }; }'
+            'function createFormatter() { return function format(value) { return String(value); }; } createFormatter()(1);',
+            'const createReader = function () { return () => read(); }; createReader()();',
+            'const createReader = () => ({ read() { return 1; }, async load() { return 2; } }); createReader().load();',
+            'const createReader = () => { return () => 1; }; createReader()();',
+            'function createReader() { return { *read() { yield 1; } }; } createReader().read();',
+            'const value = 2; function createReader() { return () => value; } createReader()();',
+            'function createReader() { return () => eval?.("globalThis.value"); } createReader()();',
+            'function createReader() { return () => (0, eval)("globalThis.value"); } createReader()();',
+            'function createReader() { return async function read() { return 1; }; } createReader()();',
+            'function createReader() { return function* read() { yield 1; }; } createReader()();'
         ]
             .map(function expectReport(code) {
                 return { code, errors: [ { messageId: 'superfluousFactory' } ], output: null };
@@ -99,10 +106,10 @@ try {
             'declare function createReader(): () => string;'
         ],
         invalid: [
-            'export function createReader() { return function read(value: string) { return value; }; }',
-            'function createReader() { return <Value,>(value: Value) => value; }',
-            'export function createReader(): () => string { return () => "ready"; }',
-            'type Reader = { read(): string }; export function createReader(): Reader { return { read() {} }; }'
+            'function createReader() { return function read(value: string) { return value; }; } createReader()("ready");',
+            'function createReader() { return <Value,>(value: Value) => value; } createReader()(1);',
+            'function createReader(): () => string { return () => "ready"; } createReader()();',
+            'type Reader = { read(): string }; function createReader(): Reader { return { read() { return "ready"; } }; } createReader().read();'
         ]
             .map(function expectReport(code) {
                 return { code, errors: [ { messageId: 'superfluousFactory' } ], output: null };

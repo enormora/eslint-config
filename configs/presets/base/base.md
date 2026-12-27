@@ -8,8 +8,8 @@ Base ESLint config preset, agnostic to any environment, framework, or library. T
 to move to an outer scope.
 
 `enormora/no-superfluous-factory` reports parameterless factories that directly return a function or a
-nonempty object literal containing only methods. Factories with type parameters, setup, or captured factory-local
-bindings are allowed. When callers need a fresh value, inline its creation at the call site.
+nonempty object literal containing only methods when every local call immediately invokes the function or a method.
+The rule allows exported factories, callback contracts, and results whose identity can be observed.
 
 Variable declarations require initializers. The existing `no-undef-init` check remains enabled.
 

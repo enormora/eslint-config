@@ -88,9 +88,9 @@ suite('base best practices', function () {
         });
 
         suite('function scoping', function () {
-            test('reports superfluous exported factories without a local call', function () {
+            test('reports superfluous factories whose result is called immediately', function () {
                 const actualReports = bestPracticesReports(
-                    'export function createFormatter() { return { format(value) { return String(value); } }; }',
+                    'function createFormatter() { return { format(value) { return String(value); } }; } createFormatter().format(1);',
                     'enormora/no-superfluous-factory'
                 );
                 assert.strictEqual(actualReports.length, 1);
