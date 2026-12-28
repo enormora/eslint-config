@@ -1,7 +1,7 @@
 import cspellPlugin from '@cspell/eslint-plugin';
 import { baseConfig } from './target/build/configs/presets/base/base.js';
 import { mochaNodeAssertConfig } from './target/build/configs/presets/mocha-node-assert/mocha-node-assert.js';
-import { nodeConfig } from './target/build/configs/presets/node/node.js';
+import { nodeConfig, nodeConfigFileConfig } from './target/build/configs/presets/node/node.js';
 import { typescriptConfig } from './target/build/configs/presets/typescript/typescript.js';
 
 const codeSpellCheckerRules = {
@@ -123,14 +123,15 @@ export default [
         }
     },
     {
+        ...nodeConfigFileConfig,
+        files: [ 'eslint.config.js', 'packtory.config.js', 'prettier.config.js' ]
+    },
+    {
         files: [ 'eslint.config.js', 'prettier.config.js', 'mocha.config.json' ],
         plugins: {
             '@cspell': cspellPlugin
         },
-        rules: {
-            'import/no-default-export': 'off', // Tool configuration files require default exports.
-            ...codeSpellCheckerRules
-        }
+        rules: codeSpellCheckerRules
     },
     {
         ...mochaNodeAssertConfig,

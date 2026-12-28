@@ -418,7 +418,7 @@ export const baseSharedConfig = {
         'import/no-nodejs-modules': disable<'Node.js built-ins are allowed in projects that target Node.js'>(),
         'import/max-dependencies': [ 'error', { max: 10 } ],
         'import/first': 'error',
-        'import/no-unused-modules': [ 'error', { unusedExports: true, suppressMissingFileEnumeratorAPIWarning: true } ],
+        'import/no-unused-modules': [ 'error', { unusedExports: true } ],
         'import/no-anonymous-default-export': disable<
             'Default exports are already prohibited by import/no-default-export'
         >(),
@@ -449,6 +449,7 @@ export const baseSharedConfig = {
         'import/no-absolute-path': 'error',
         'import/no-webpack-loader-syntax': 'error',
         'import/no-self-import': 'error',
+        'import/no-self-package-import': disable<'Package self-references can use public exports'>(),
         'import/no-useless-path-segments': [
             'error',
             {

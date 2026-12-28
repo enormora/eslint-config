@@ -82,6 +82,7 @@ export const nodeEntryPointFileConfig = {
 
 export const nodeConfigFileConfig = {
     rules: {
-        'import/no-default-export': disable<'Tool configuration files may require default exports'>()
+        'import/no-default-export': disable<'Tool configuration files may require default exports'>(),
+        'import/no-unused-modules': disable<'Tools load configuration exports directly'>()
     }
 };
