@@ -418,7 +418,7 @@ export const baseSharedConfig = {
         'import/no-nodejs-modules': disable<'Node.js built-ins are allowed in projects that target Node.js'>(),
         'import/max-dependencies': [ 'error', { max: 10 } ],
         'import/first': 'error',
-        'import/no-unused-modules': [ 'error', { unusedExports: true, suppressMissingFileEnumeratorAPIWarning: true } ],
+        'import/no-unused-modules': [ 'error', { unusedExports: true } ],
         'import/no-anonymous-default-export': disable<
             'Default exports are already prohibited by import/no-default-export'
         >(),
