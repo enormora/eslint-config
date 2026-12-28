@@ -449,6 +449,7 @@ export const baseSharedConfig = {
         'import/no-absolute-path': 'error',
         'import/no-webpack-loader-syntax': 'error',
         'import/no-self-import': 'error',
+        'import/no-self-package-import': disable<'Package self-references can use public exports'>(),
         'import/no-useless-path-segments': [
             'error',
             {
