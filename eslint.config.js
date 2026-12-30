@@ -126,7 +126,7 @@ export default [
     },
     {
         ...nodeConfigFileConfig,
-        files: [ 'eslint.config.js', 'packtory.config.js', 'prettier.config.js' ]
+        files: [ 'eslint.config.js', 'packtory.config.js', 'prettier.config.js', 'tool-configurations/*.config.js' ]
     },
     {
         files: [ 'eslint.config.js', 'prettier.config.js', 'mocha.config.json' ],

@@ -1,0 +1,9 @@
+ls:
+    configs:
+        .dir: kebab-case
+        .ts: kebab-case
+        .test.ts: kebab-case
+    test/integration:
+        .dir: kebab-case
+        .ts: kebab-case
+        .test.ts: kebab-case

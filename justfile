@@ -13,7 +13,16 @@ eslint *OPTIONS: compile
 
 eslint-fix: (eslint '--fix')
 
-lint: eslint
+lint-filename:
+    ls-lint -config tool-configurations/ls-lint.yml
+
+lint-dependencies:
+    depcruise configs test/integration tool-configurations eslint.config.js packtory.config.js --config tool-configurations/dependency-cruiser.config.js
+
+lint-unused-code:
+    knip --config tool-configurations/knip.json
+
+lint: eslint lint-filename lint-dependencies lint-unused-code
 
 lint-fix: eslint-fix
 

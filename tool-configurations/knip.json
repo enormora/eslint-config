@@ -1,0 +1,43 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "entry": [
+        "configs/presets/base/base.ts",
+        "configs/presets/base-with-prettier/base-with-prettier.ts",
+        "configs/presets/bash/bash.ts",
+        "configs/presets/node/node.ts",
+        "configs/presets/typescript/typescript.ts",
+        "configs/presets/test-base/test-base.ts",
+        "configs/presets/node-assert/node-assert.ts",
+        "configs/presets/ava/ava.ts",
+        "configs/presets/ava-node-assert/ava-node-assert.ts",
+        "configs/presets/mocha/mocha.ts",
+        "configs/presets/mocha-node-assert/mocha-node-assert.ts",
+        "configs/presets/browser/browser.ts",
+        "configs/presets/eslint-plugin/eslint-plugin.ts",
+        "configs/presets/react/react.ts",
+        "configs/presets/react-jsx/react-jsx.ts",
+        "configs/presets/react-tsx/react-tsx.ts",
+        "configs/presets/vue-ts/vue-ts.ts",
+        "configs/presets/astro/astro.ts",
+        "configs/presets/astro-ts/astro-ts.ts",
+        "configs/presets/vitest/vitest.ts",
+        "configs/presets/vitest-node-assert/vitest-node-assert.ts",
+        "configs/presets/aws-cdk/aws-cdk.ts",
+        "configs/presets/zod/zod.ts",
+        "configs/**/*.test.ts",
+        "test/integration/*.test.ts",
+        "tool-configurations/*.config.js",
+        "packtory.config.js"
+    ],
+    "project": [
+        "configs/**/*.ts",
+        "test/integration/*.ts",
+        "*.js",
+        "tool-configurations/*.js"
+    ],
+    "ignoreDependencies": [
+        "@ls-lint/ls-lint",
+        "@packtory/github-release-gate",
+        "tslib"
+    ]
+}
