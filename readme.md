@@ -4,7 +4,7 @@
 
 Shareable ESLint config presets from Enormora.
 
-All presets support only Node.js 26.x. Astro presets require Node.js 26.3 or later within that release line to match their dependencies.
+All presets support only Node.js 26.x. The Astro presets require Node.js 26.3 or later, and the Overkill preset requires Node.js 26.9 or later.
 
 The config presets are distributed in multiple packages and only work with the [new flat config system](https://eslint.org/docs/latest/use/configure/configuration-files-new) of ESLint.
 
@@ -47,6 +47,7 @@ Disabled rules in preset sources use `disable<'Concrete reason'>()`. Name the re
 | [`@enormora/eslint-config-astro-ts`](./configs/presets/astro-ts/astro-ts.md)                               | [![npm](https://img.shields.io/npm/v/@enormora/eslint-config-astro-ts?label=)](https://www.npmjs.com/package/@enormora/eslint-config-astro-ts)                     | Config with `astro` together with `typescript`.                                                                  |
 | [`@enormora/eslint-config-vitest`](./configs/presets/vitest/vitest.md)                                     | [![npm](https://img.shields.io/npm/v/@enormora/eslint-config-vitest?label=)](https://www.npmjs.com/package/@enormora/eslint-config-vitest)                         | Config with `vitest`.                                                                                            |
 | [`@enormora/eslint-config-vitest-node-assert`](./configs/presets/vitest-node-assert/vitest-node-assert.md) | [![npm](https://img.shields.io/npm/v/@enormora/eslint-config-vitest-node-assert?label=)](https://www.npmjs.com/package/@enormora/eslint-config-vitest-node-assert) | Config with `vitest` and Node.js `node:assert` rules.                                                            |
+| [`@enormora/eslint-config-overkill`](./configs/presets/overkill/overkill.md)                               | [![npm](https://img.shields.io/npm/v/@enormora/eslint-config-overkill?label=)](https://www.npmjs.com/package/@enormora/eslint-config-overkill)                     | Config for Overkill tests.                                                                                       |
 | [`@enormora/eslint-config-aws-cdk`](./configs/presets/aws-cdk/aws-cdk.md)                                  | [![npm](https://img.shields.io/npm/v/@enormora/eslint-config-aws-cdk?label=)](https://www.npmjs.com/package/@enormora/eslint-config-aws-cdk)                       | Config for AWS CDK projects.                                                                                     |
 | [`@enormora/eslint-config-eslint-plugin`](./configs/presets/eslint-plugin/eslint-plugin.md)                | [![npm](https://img.shields.io/npm/v/@enormora/eslint-config-eslint-plugin?label=)](https://www.npmjs.com/package/@enormora/eslint-config-eslint-plugin)           | Config for projects that author ESLint plugins or rules.                                                         |
 | [`@enormora/eslint-config-zod`](./configs/presets/zod/zod.md)                                              | [![npm](https://img.shields.io/npm/v/@enormora/eslint-config-zod?label=)](https://www.npmjs.com/package/@enormora/eslint-config-zod)                               | Config for [Zod](https://zod.dev) that enforces the usage of Zod Mini (`zod/mini`) and Zod core (`zod/v4/core`). |

@@ -392,6 +392,21 @@ export async function buildConfiguration() {
                 }
             },
             {
+                name: '@enormora/eslint-config-overkill',
+                roots: { main: { javaScript: 'presets/overkill/overkill.js' } },
+                bundleDependencies: [ '@enormora/eslint-config-test-base' ],
+                additionalFiles: [
+                    {
+                        inputFilePath: path.join(presetMarkdownFolder, 'presets/overkill/overkill.md'),
+                        targetFilePath: 'readme.md'
+                    }
+                ],
+                additionalPackageManifestAttributes: {
+                    description: 'Enormora’s ESLint configuration for Overkill tests',
+                    engines: { node: '^26.9.0' }
+                }
+            },
+            {
                 name: '@enormora/eslint-config-aws-cdk',
                 roots: { main: { javaScript: 'presets/aws-cdk/aws-cdk.js' } },
                 bundlePeerDependencies: [ '@enormora/eslint-config-base' ],
