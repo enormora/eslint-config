@@ -3,8 +3,6 @@
 - Use `overkillConfig` for regular Overkill tests, including integration tests.
 - Use `overkillMicrotestConfig` for focused microtests that cover a small unit of behavior.
 
-Requires Node.js 26.9 or later within the 26.x line, ESLint 10.7 or later within the 10.x line, and TypeScript 6.0.3 or later within the 6.0.x line.
-
 ## Install & Setup
 
 ```bash

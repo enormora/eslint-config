@@ -4,7 +4,7 @@
 
 Shareable ESLint config presets from Enormora.
 
-All presets support only Node.js 26.x. The Astro presets require Node.js 26.3 or later, and the Overkill preset requires Node.js 26.9 or later.
+All presets support only Node.js 26.x. Astro presets require Node.js 26.3 or later within that release line to match their dependencies.
 
 The config presets are distributed in multiple packages and only work with the [new flat config system](https://eslint.org/docs/latest/use/configure/configuration-files-new) of ESLint.
 
