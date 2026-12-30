@@ -8,9 +8,10 @@ function lintOverkillTest(config: Linter.Config): readonly (string | null)[] {
     const linter = new Linter();
     const reports = linter.verify(
         [
-            "import { test } from '@overkill-dev/test';",
-            "test('escapes', scope => scope.assert);",
-            "test('loose assertion', scope => scope.assert.includes(output, 'ready'));"
+            "import { runIfMain, test } from '@overkill-dev/test';",
+            "export const testNode = test('escapes', scope => scope.assert);",
+            "test('loose assertion', scope => scope.assert.includes(output, 'ready'));",
+            'await runIfMain(import.meta, testNode);'
         ]
             .join('\n'),
         [ { plugins: { '@stylistic': stylisticPlugin } }, config ],
@@ -22,19 +23,19 @@ function lintOverkillTest(config: Linter.Config): readonly (string | null)[] {
 }
 
 suite('overkill integration', function () {
-    test('allows loose assertions in regular tests', function () {
+    test('rejects direct execution and allows loose assertions in regular tests', function () {
         assert.deepStrictEqual(
             lintOverkillTest(overkillConfig),
-            [ 'overkill/consistent-run-if-main', 'overkill/no-scope-escape' ],
-            'Regular tests must allow loose assertions'
+            [ 'overkill/no-scope-escape', 'overkill/consistent-run-if-main' ],
+            'Regular tests must reject direct execution and allow loose assertions'
         );
     });
 
-    test('reports loose assertions in microtests', function () {
+    test('rejects direct execution and loose assertions in microtests', function () {
         assert.deepStrictEqual(
             lintOverkillTest(overkillMicrotestConfig),
-            [ 'overkill/consistent-run-if-main', 'overkill/no-scope-escape', 'overkill/no-loose-assertions' ],
-            'Microtests must report loose assertions'
+            [ 'overkill/no-scope-escape', 'overkill/no-loose-assertions', 'overkill/consistent-run-if-main' ],
+            'Microtests must reject direct execution and loose assertions'
         );
     });
 });

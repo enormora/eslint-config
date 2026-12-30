@@ -10,7 +10,7 @@ export const overkillConfig = {
     rules: {
         ...testRuleSet.rules,
 
-        'overkill/consistent-run-if-main': [ 'error', 'always' ],
+        'overkill/consistent-run-if-main': [ 'error', 'never' ],
         'overkill/no-conditional-assertions': 'error',
         'overkill/no-constant-actual-assert': 'error',
         'overkill/no-duplicate-assertions': 'error',
