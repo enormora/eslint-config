@@ -1,7 +1,7 @@
 {
     "extends": "../tsconfig.base.json",
     "compilerOptions": {
-        "tsBuildInfoFile": "../target/buildcache/test.tsbuildinfo",
+        "tsBuildInfoFile": "../target/buildcache/integration-tests.tsbuildinfo",
         "rootDir": "..",
         "types": [
             "@enormora/tsconfig-node",

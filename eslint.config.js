@@ -85,6 +85,7 @@ export default [
         // safer expression. Turning the rule off for preset sources is preferable to
         // adding one typed adapter per plugin.
         files: [ 'configs/**/*.ts', 'test/integration/lint-fixture.ts' ],
+        ignores: [ '**/*.test.ts', 'configs/test-support/**/*.ts' ],
         rules: {
             '@typescript-eslint/no-unsafe-type-assertion': 'off'
         }
@@ -93,7 +94,7 @@ export default [
         // ESLint exposes built-in rule modules through `eslint/use-at-your-own-risk`.
         files: [
             'configs/builtin-rules.ts',
-            'test/restricted-syntax.test.ts'
+            'configs/rule-sets/restricted-syntax.test.ts'
         ],
         rules: {
             'sonarjs/deprecation': 'off'
@@ -114,6 +115,7 @@ export default [
     },
     {
         files: [ 'configs/**/*.ts' ],
+        ignores: [ '**/*.test.ts', 'configs/test-support/**/*.ts' ],
         plugins: {
             '@cspell': cspellPlugin
         },
@@ -135,7 +137,7 @@ export default [
     },
     {
         ...mochaNodeAssertConfig,
-        files: [ 'test/**/*.test.ts', 'test/rules-configuration.ts' ],
+        files: [ '**/*.test.ts', 'configs/test-support/rules-configuration.ts' ],
         plugins: {
             ...mochaNodeAssertConfig.plugins,
             '@cspell': cspellPlugin
