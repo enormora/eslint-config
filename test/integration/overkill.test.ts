@@ -11,7 +11,8 @@ function lintOverkillTest(config: Linter.Config): readonly (string | null)[] {
             "import { test } from '@overkill-dev/test';",
             "test('escapes', scope => scope.assert);",
             "test('loose assertion', scope => scope.assert.includes(output, 'ready'));"
-        ].join('\n'),
+        ]
+            .join('\n'),
         [ { plugins: { '@stylistic': stylisticPlugin } }, config ],
         'sample.test.js'
     );
