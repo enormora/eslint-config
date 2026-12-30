@@ -9,6 +9,14 @@
             "matchPackageNames": ["/^@typescript-eslint\\//"],
             "groupName": "Linting-related dependencies",
             "groupSlug": "linting"
+        },
+        {
+            "matchManagers": ["github-actions"],
+            "matchDepTypes": ["action"],
+            "pinDigests": false
         }
-    ]
+    ],
+    "constraints": {
+        "ghActionsLock": "v0.4.1"
+    }
 }
