@@ -6,7 +6,7 @@ import { overkillConfig, overkillMicrotestConfig } from '../../configs/presets/o
 
 function lintOverkillTest(config: Linter.Config): readonly (string | null)[] {
     const linter = new Linter();
-    return linter.verify(
+    const reports = linter.verify(
         [
             "import { test } from '@overkill-dev/test';",
             "test('escapes', scope => scope.assert);",
@@ -14,7 +14,8 @@ function lintOverkillTest(config: Linter.Config): readonly (string | null)[] {
         ].join('\n'),
         [ { plugins: { '@stylistic': stylisticPlugin } }, config ],
         'sample.test.js'
-    ).map(function (report) {
+    );
+    return reports.map(function (report) {
         return report.ruleId;
     });
 }
