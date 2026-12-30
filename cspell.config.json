@@ -17,6 +17,8 @@
         "misrefactored",
         "opensearchservice",
         "httponly",
-        "unthrown"
+        "unthrown",
+        "microtest",
+        "microtests"
     ]
 }
