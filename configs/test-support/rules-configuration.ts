@@ -77,10 +77,10 @@ export function checkAllCoreRulesConfigured(testCase: Pick<RuleTestCase, 'ruleCo
 }
 
 export function checkUnknownCoreRulesAreNotConfigured(testCase: Pick<RuleTestCase, 'ruleConfigSet'>): void {
-    const { ruleConfigSet } = testCase;
+    const { ruleConfigSet = {} } = testCase;
     const allRules = eslintCorePresets.configs.all.rules;
     const allCoreRuleNames = Object.keys(allRules);
-    const configuredRuleNames = Object.keys(ruleConfigSet ?? {});
+    const configuredRuleNames = Object.keys(ruleConfigSet);
     const configuredCoreRuleNames = configuredRuleNames.filter(function isCoreRuleName(ruleName) {
         return !ruleName.includes('/');
     });
@@ -95,8 +95,7 @@ export function checkUnknownCoreRulesAreNotConfigured(testCase: Pick<RuleTestCas
 }
 
 export function checkAllPluginRulesConfigured(testCase: RuleTestCase): void {
-    const { ruleConfigSet, pluginRules: maybePluginRules, pluginName, rulesToExclude = [] } = testCase;
-    const pluginRules = maybePluginRules ?? {};
+    const { ruleConfigSet, pluginRules = {}, pluginName, rulesToExclude = [] } = testCase;
     const ruleNames = Object.keys(pluginRules);
     const shortPluginName = extractShortName(pluginName);
 
@@ -123,8 +122,7 @@ export function checkAllPluginRulesConfigured(testCase: RuleTestCase): void {
 export function checkUnknownPluginRulesAreNotConfigured(
     testCase: Except<RuleTestCase, 'rulesToExclude'>
 ): void {
-    const { ruleConfigSet, pluginRules: maybePluginRules, pluginName } = testCase;
-    const pluginRules = maybePluginRules ?? {};
+    const { ruleConfigSet = {}, pluginRules = {}, pluginName } = testCase;
     const shortPluginName = extractShortName(pluginName);
     const pluginRuleNames = Object
         .keys(pluginRules)
@@ -137,7 +135,7 @@ export function checkUnknownPluginRulesAreNotConfigured(
 
     assert.notStrictEqual(pluginRuleNames.length, 0, 'Plugin rules are empty');
 
-    const configuredRuleNames = Object.keys(ruleConfigSet ?? {});
+    const configuredRuleNames = Object.keys(ruleConfigSet);
     const configuredPluginRuleNames = configuredRuleNames.filter(function belongsToPlugin(ruleName) {
         return ruleName.startsWith(`${shortPluginName}/`);
     });
@@ -213,10 +211,10 @@ export function checkConfigLanguageOptions(testCase: LanguageOptionsTestCase): v
 }
 
 export function checkAllTestRulesConfigured(testCase: Pick<RuleTestCase, 'ruleConfigSet'>): void {
-    const { ruleConfigSet } = testCase;
+    const { ruleConfigSet = {} } = testCase;
 
     const testRuleNames = Object.keys(testRuleSet.rules);
-    const rulesFromConfigKeys = Object.keys(ruleConfigSet ?? {});
+    const rulesFromConfigKeys = Object.keys(ruleConfigSet);
 
     assert.notStrictEqual(rulesFromConfigKeys.length, 0, 'Plugin rules are empty');
 
@@ -231,11 +229,10 @@ export function checkAllTestRulesConfigured(testCase: Pick<RuleTestCase, 'ruleCo
 }
 
 export function checkAdditionalRulesConfigured(testCase: AdditionalRulesTestCase): void {
-    const { ruleConfigSet, additionalRules } = testCase;
+    const { ruleConfigSet = {}, additionalRules = {} } = testCase;
 
-    const safeAdditionalRules = additionalRules ?? {};
-    const additionalRulesNames = Object.keys(safeAdditionalRules);
-    const additionalRulesFromRuleConfigSet = Object.entries(ruleConfigSet ?? {}).filter(
+    const additionalRulesNames = Object.keys(additionalRules);
+    const additionalRulesFromRuleConfigSet = Object.entries(ruleConfigSet).filter(
         function isAdditionalRule([ ruleName ]) {
             return additionalRulesNames.includes(ruleName);
         }
@@ -244,7 +241,7 @@ export function checkAdditionalRulesConfigured(testCase: AdditionalRulesTestCase
     assert.notStrictEqual(additionalRulesFromRuleConfigSet.length, 0, 'Additional plugin rules are not defined');
 
     additionalRulesFromRuleConfigSet.forEach(function assertAdditionalRuleSetting([ ruleName, ruleSetting ]) {
-        const expectedRuleSetting = safeAdditionalRules[ruleName];
+        const expectedRuleSetting = additionalRules[ruleName];
 
         assert.deepStrictEqual(
             expectedRuleSetting,
