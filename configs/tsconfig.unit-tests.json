@@ -1,0 +1,22 @@
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        "tsBuildInfoFile": "../target/buildcache/unit-tests.tsbuildinfo",
+        "rootDir": "..",
+        "types": [
+            "@enormora/tsconfig-node",
+            "mocha"
+        ],
+        "noUncheckedIndexedAccess": false
+    },
+    "references": [
+        {
+            "path": "./tsconfig.sources.json"
+        }
+    ],
+    "include": [
+        "./**/*.test.ts",
+        "./test-support/**/*.ts",
+        "../types/**/*.d.ts"
+    ]
+}
