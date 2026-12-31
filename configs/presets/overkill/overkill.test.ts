@@ -1,7 +1,7 @@
 import { overkillPlugin } from '@overkill-dev/eslint-plugin';
 import { suite, test } from 'mocha';
-import { overkillConfig } from '../configs/presets/overkill/overkill.ts';
-import { checkAllPluginRulesConfigured, checkAllTestRulesConfigured } from './rules-configuration.ts';
+import { checkAllPluginRulesConfigured, checkAllTestRulesConfigured } from '../../test-support/rules-configuration.ts';
+import { overkillConfig } from './overkill.ts';
 
 suite('overkill preset', function () {
     test('configures every Overkill rule', function () {
