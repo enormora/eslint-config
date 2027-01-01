@@ -19,6 +19,7 @@
         "httponly",
         "unthrown",
         "microtest",
-        "microtests"
+        "microtests",
+        "nonportable"
     ]
 }

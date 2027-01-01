@@ -61,7 +61,7 @@ function paramsAreParenthesized(
         return true;
     }
     const tokenBefore = sourceCode.getTokenBefore(firstParamToken);
-    return tokenBefore !== null && tokenBefore.value === '(';
+    return tokenBefore?.value === '(';
 }
 
 function buildBodyText(
