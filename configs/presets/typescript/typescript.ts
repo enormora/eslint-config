@@ -410,6 +410,18 @@ export const typescriptConfig = {
         '@typescript-eslint/no-generated-empty-object-type': 'error',
         '@typescript-eslint/no-unsafe-enum-assignment': 'error',
         '@typescript-eslint/no-unsafe-class-instance-assignment': 'error',
+        '@typescript-eslint/no-unsafe-never': 'error',
+        '@typescript-eslint/no-unsafe-operand': 'error',
+        '@typescript-eslint/no-unused-destructure-type-properties': 'error',
+        '@typescript-eslint/no-unnecessary-type-annotations': 'error',
+        '@typescript-eslint/no-misleading-return-type': disable<
+            'Return annotations may describe a wider public contract than the current implementation'
+        >(),
+        '@typescript-eslint/prefer-at': disable<'Covered by unicorn/prefer-at'>(),
+        '@typescript-eslint/require-types-exports': disable<
+            'Types may stay internal when consumers can derive them from the public exports'
+        >(),
+        '@typescript-eslint/restrict-comparison-operands': 'error',
 
         'functional/functional-parameters': disable<
             'Broad functional restrictions produce too many false positives for the intended style'

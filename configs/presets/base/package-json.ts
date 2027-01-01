@@ -78,6 +78,7 @@ export const packageJsonConfig = {
             'Workspace version range policy belongs to the consuming project'
         >(),
         'package-json/prefer-scoped-name': disable<'Unscoped package names are allowed'>(),
+        'package-json/no-nonportable-scripts': disable<'Packages may target specific platforms'>(),
         'package-json/require-attribution': disable<
             'Author and contributor attribution requirements depend on the consuming project'
         >(),
