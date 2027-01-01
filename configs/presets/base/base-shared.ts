@@ -450,12 +450,7 @@ export const baseSharedConfig = {
         'import/no-webpack-loader-syntax': 'error',
         'import/no-self-import': 'error',
         'import/no-self-package-import': disable<'Package self-references can use public exports'>(),
-        'import/no-useless-path-segments': [
-            'error',
-            {
-                noUselessIndex: true
-            }
-        ],
+        'import/no-useless-path-segments': 'error',
         'import/no-amd': 'error',
         'import/no-commonjs': 'error',
         'import/no-duplicates': 'error',
