@@ -51,8 +51,8 @@ function collectParameterTypes(
     checker: TypeChecker,
     signatures: readonly Signature[]
 ): readonly Type[] {
-    return signatures.flatMap(function getParameterTypes(signature: Signature): readonly Type[] {
-        return signature.getParameters().map(function symbolType(parameter: TsSymbol): Type {
+    return signatures.flatMap(function getParameterTypes(signature): readonly Type[] {
+        return signature.getParameters().map(function symbolType(parameter): Type {
             return checker.getTypeOfSymbol(parameter);
         });
     });
@@ -62,7 +62,7 @@ function collectReturnTypes(
     checker: TypeChecker,
     signatures: readonly Signature[]
 ): readonly Type[] {
-    return signatures.map(function returnType(signature: Signature): Type {
+    return signatures.map(function returnType(signature): Type {
         return checker.getReturnTypeOfSignature(signature);
     });
 }
@@ -72,13 +72,13 @@ function collectThisParameterTypes(
     signatures: readonly Signature[]
 ): readonly Type[] {
     return signatures
-        .map(function pickThisParameter(signature: Signature): TsSymbol | undefined {
+        .map(function pickThisParameter(signature): TsSymbol | undefined {
             return signature.thisParameter;
         })
-        .filter(function keepDefined(parameter: TsSymbol | undefined): parameter is TsSymbol {
+        .filter(function keepDefined(parameter): parameter is TsSymbol {
             return parameter !== undefined;
         })
-        .map(function symbolType(parameter: TsSymbol): Type {
+        .map(function symbolType(parameter): Type {
             return checker.getTypeOfSymbol(parameter);
         });
 }

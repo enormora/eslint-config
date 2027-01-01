@@ -1,7 +1,7 @@
 import { AST_NODE_TYPES, ESLintUtils, type TSESLint, type TSESTree } from '@typescript-eslint/utils';
 
 const { RuleCreator: ruleCreator } = ESLintUtils;
-const buildRule = ruleCreator(function ruleUrl(name: string): string {
+const buildRule = ruleCreator(function ruleUrl(name): string {
     return `https://github.com/enormora/eslint-config/blob/main/configs/plugins/enormora/${name}.ts`;
 });
 

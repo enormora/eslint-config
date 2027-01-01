@@ -23,7 +23,7 @@ export function createRestrictedSyntaxPlugin(
     additionalRules: Readonly<Record<string, Rule.RuleModule>>
 ): RestrictedSyntaxPlugin {
     const wrapperEntries = Object.fromEntries(
-        ruleNames.map(function toRuleEntry(ruleName: string) {
+        ruleNames.map(function toRuleEntry(ruleName) {
             return [ ruleName, noRestrictedSyntaxRule ];
         })
     );

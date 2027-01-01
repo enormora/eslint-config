@@ -9,7 +9,7 @@ const noRestrictedImportsRule = eslintBuiltinRules.get('no-restricted-imports');
 
 export function createRestrictedImportsPlugin(ruleNames: readonly string[]): RestrictedImportsPlugin {
     const wrapperEntries = Object.fromEntries(
-        ruleNames.map(function toRuleEntry(ruleName: string) {
+        ruleNames.map(function toRuleEntry(ruleName) {
             return [ ruleName, noRestrictedImportsRule ];
         })
     );
